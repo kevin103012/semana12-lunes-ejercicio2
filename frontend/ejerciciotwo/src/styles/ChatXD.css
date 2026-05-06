@@ -1,0 +1,217 @@
+/* --- Contenedor Principal (Flexbox para ocupar toda la pantalla) --- */
+.chat-master-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* Ocupa el alto de la ventana visual */
+    max-width: 800px; /* Ancho máximo para que no se vea raro en PC */
+    margin: 0 auto; /* Centrar en la pantalla */
+    background-color: #f4f6f8;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-shadow: 0 0 15px rgba(0,0,0,0.05);
+}
+
+/* --- Encabezado del Chat --- */
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 25px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e1e8ed;
+    color: #1a1d21;
+}
+
+.chat-header .header-icon {
+    color: #3b82f6; /* Color azul moderno */
+    width: 35px;
+    height: 35px;
+}
+
+.chat-header h1 {
+    font-size: 1.2rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+.chat-header p {
+    font-size: 0.85rem;
+    margin: 2px 0 0;
+    color: #64748b;
+}
+
+/* --- Área de Mensajes (Scrollable) --- */
+.chat-messages-container {
+    flex: 1; /* Ocupa todo el espacio disponible entre header e input */
+    padding: 25px;
+    overflow-y: auto; /* Habilitar scroll vertical */
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Espacio entre burbujas */
+    background-color: #f8fafc;
+}
+
+/* Estilos para la barra de scroll */
+.chat-messages-container::-webkit-scrollbar {
+    width: 6px;
+}
+.chat-messages-container::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 3px;
+}
+
+/* Mensaje de bienvenida */
+.welcome-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    color: #64748b;
+    gap: 10px;
+}
+
+.welcome-icon {
+    color: #93c5fd;
+    margin-bottom: 15px;
+}
+
+/* Estructura general de filas de mensaje */
+.message-row {
+    display: flex;
+    gap: 12px;
+    max-width: 80%; /* Las burbujas no ocupan todo el ancho */
+    align-items: flex-start;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; /* Que no se encoja el círculo */
+    margin-top: 4px; /* Alinear visualmente con la primera línea de texto */
+}
+
+.message-bubble {
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    word-wrap: break-word; /* Romper palabras largas */
+}
+
+/* --- Estilos específicos para el USUARIO (Derecha, Azul) --- */
+.user-row {
+    align-self: flex-end; /* Alinear a la derecha */
+    flex-direction: row-reverse; /* Icono a la derecha del texto */
+}
+
+.user-row .avatar {
+    background-color: #3b82f6;
+    color: #ffffff;
+}
+
+.user-row .message-bubble {
+    background-color: #3b82f6;
+    color: #ffffff;
+    border-bottom-right-radius: 2px; /* Efecto punta de burbuja */
+}
+
+/* --- Estilos específicos para la IA (Izquierda, Gris/Blanco) --- */
+.ai-row {
+    align-self: flex-start; /* Alinear a la izquierda */
+}
+
+.ai-row .avatar {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+.ai-row .message-bubble {
+    background-color: #ffffff;
+    color: #1a1d21;
+    border-top-left-radius: 2px; /* Efecto punta de burbuja */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+/* Burbuja de carga */
+.loading-bubble {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #64748b;
+    font-style: italic;
+}
+
+/* Animación del spinner */
+.spinner {
+    animation: spin 1s linear infinite;
+    width: 18px;
+    height: 18px;
+    color: #93c5fd;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* --- Área de Input (Fija abajo) --- */
+.chat-input-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 25px;
+    background-color: #ffffff;
+    border-top: 1px solid #e1e8ed;
+}
+
+.chat-input-area textarea {
+    flex: 1; /* Ocupa todo el ancho */
+    padding: 12px 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px; /* Bordes muy redondeados */
+    background-color: #f8fafc;
+    resize: none; /* Deshabilitar redimensionado manual */
+    font-family: inherit;
+    font-size: 0.95rem;
+    max-height: 100px; /* Alto máximo antes de hacer scroll interno */
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.chat-input-area textarea:focus {
+    border-color: #93c5fd;
+    background-color: #ffffff;
+}
+
+/* Botón de enviar */
+.btn-send {
+    background-color: #3b82f6;
+    color: #ffffff;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    flex-shrink: 0;
+}
+
+.btn-send:hover {
+    background-color: #2563eb;
+}
+
+.btn-send:active {
+    transform: scale(0.95); /* Efecto de presionado */
+}
+
+.btn-send:disabled {
+    background-color: #cbd5e1;
+    cursor: not-allowed;
+}

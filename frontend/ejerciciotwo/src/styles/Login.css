@@ -1,0 +1,121 @@
+
+* {
+    font-family: sans-serif;
+}
+
+
+.loginContainer {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.left_container {
+    width: 58%;
+    height: 100%;
+    margin-top: 120px;
+    padding-left: 120px;
+    background-color: transparent;
+    color: #172554;
+    font-size: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    
+
+}
+.p_login {
+    font-size: 24px;
+    font-weight: bold; 
+    letter-spacing: 1px;
+}
+
+.right_container {
+    width: 40%;
+    display: flex;
+    padding-top: 180px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    padding-right: 20px;
+    
+}
+
+.titulo_login {
+    margin-bottom:0;
+    font-size: 60px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+
+.iconUserLogin {
+    background-color: #fff;
+    color: #172554;
+    width: 110px;
+    
+    height: 110px;
+}
+
+.inputContainer {
+    width: 40%;
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.inputContainer input {
+    border: none;
+    font-size: 15px;
+    letter-spacing: 1px;
+    border-bottom: solid 2px #17255444;
+    padding: 5px;
+}
+
+.inputContainer input:hover {
+    border: none;
+    border-bottom: 2px solid #172554;
+    transition-duration: 450;
+    transition: all;
+    
+}
+
+.inputContainer input:focus {
+    outline: none;
+    border-bottom: 2px solid #172554;
+    transition-duration: 450;
+    transition: all;
+}
+
+
+.btnLogin {
+    border: none;
+    margin-top: 50px;
+    border: 2px solid #172554;
+    padding: 12px;
+    background-color: #172554;
+    color: #fff;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+
+}
+
+.btnLogin:hover {
+    
+    transition: background-color 0.2s ease-in-out;
+    color: #172554;
+    transform: scale(1.05);
+    background-color: white;
+    
+}
+
+
